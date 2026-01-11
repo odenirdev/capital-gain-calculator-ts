@@ -1,0 +1,10 @@
+# Nubank Challenge .gitignore
+node_modules/
+coverage/
+.env
+.DS_Store
+capital-gains.zip
+package-lock.json
+npm-debug.log
+yarn.lock
+*.log
