@@ -1,4 +1,4 @@
-import { RawOperation, TaxResult } from "../domain/types";
+import { CalculatorResult, RawOperation } from "../domain/types";
 import { Operation } from "../domain/Operation";
 import { Portfolio } from "../domain/Portfolio";
 import { CapitalGainsCalculator } from "../domain/CapitalGainsCalculator";
@@ -46,9 +46,9 @@ export class App {
       const calculator = new CapitalGainsCalculator(portfolio);
 
       // Process each operation and calculate the tax due
-      const result: TaxResult[] = operations.map((op) => {
-        const tax = calculator.processOperation(op);
-        return { tax };
+      const result: CalculatorResult[] = operations.map((op) => {
+        const calculatorResult = calculator.processOperation(op);
+        return calculatorResult;
       });
 
       // Add the JSON result for this line to outputs

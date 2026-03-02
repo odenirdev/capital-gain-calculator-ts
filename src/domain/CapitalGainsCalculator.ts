@@ -1,5 +1,6 @@
 import { Operation } from "./Operation";
 import { Portfolio } from "./Portfolio";
+import { CalculatorResult } from "./types";
 
 export class CapitalGainsCalculator {
   private static readonly TAX_RATE = 0.2;
@@ -7,33 +8,38 @@ export class CapitalGainsCalculator {
 
   constructor(private readonly portfolio: Portfolio) {}
 
-  processOperation(op: Operation): number {
+  processOperation(op: Operation): CalculatorResult {
     if (op.type === "buy") {
       this.portfolio.buy(op);
-      return 0.0;
+      return { tax: 0 };
+    }
+
+    const validate = this.portfolio.validate(op);
+    if (validate) {
+      return { error: validate };
     }
 
     const profitOrLoss = this.portfolio.sell(op);
 
     if (profitOrLoss < 0) {
       this.portfolio.addLoss(-profitOrLoss);
-      return 0.0;
+      return { tax: 0 };
     }
 
     const totalValue = op.totalValue;
 
     if (totalValue <= CapitalGainsCalculator.TAX_FREE_SELL_LIMIT) {
-      return 0.0;
+      return { tax: 0 };
     }
 
     const taxableProfit = this.portfolio.applyLossToProfit(profitOrLoss);
 
     if (taxableProfit <= 0) {
-      return 0.0;
+      return { tax: 0 };
     }
 
     // Trabalhar com centavos para evitar erros de ponto flutuante
     const taxCents = Math.round(taxableProfit * 100 * CapitalGainsCalculator.TAX_RATE);
-    return taxCents / 100;
+    return { tax: taxCents / 100 };
   }
 }

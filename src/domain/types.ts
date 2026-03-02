@@ -25,8 +25,9 @@ export interface RawOperation {
  * 
  * This is what gets returned for each operation after processing.
  * The tax value is always formatted to 2 decimal places.
+ * The error message
  */
-export interface TaxResult {
-  /** The amount of tax due for this operation (0.00 if no tax is owed) */
-  tax: number;
+export interface CalculatorResult {
+  tax?: number;
+  error?: string;
 }

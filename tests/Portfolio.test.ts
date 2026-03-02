@@ -118,4 +118,13 @@ describe("Portfolio", () => {
       expect(portfolio.accumulatedLoss).toBe(100.0);
     });
   });
+
+  describe("validate", () => {
+    it("should return error string", () => {
+      const op = new Operation("sell", 5.0, 50);
+      const result = portfolio.validate(op);
+
+      expect(result).toBe("Can't sell more stocks than you have");
+    });
+  });
 });
